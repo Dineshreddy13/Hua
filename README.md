@@ -124,38 +124,6 @@ Inside the `hua>` prompt:
 
 ---
 
-## Project Structure
-
-```text
-Hua/
-├── main.py              # CLI entrypoint and argument overrides
-├── requirements.txt     # Python dependencies
-└── hua/
-    ├── config.py        # Models, chunking, retrieval, and threshold defaults
-    ├── loader.py        # Repo registry (repos.json), git clone/pull, file walker
-    ├── treesitter.py    # Cached Tree-sitter parsers and multi-language unit/import extractor
-    ├── chunker.py       # Python AST, Tree-sitter AST, Markdown, and window chunkers
-    ├── overview.py      # Repo tree, directory summaries, file outlines, and Python call/import graph
-    ├── vectorstore.py   # ChromaDB collection management and hash-based incremental sync
-    ├── keyword.py       # Code-aware BM25 index and file-path-filtered search
-    ├── intent.py        # Architecture, explanation, file-mention, and test query detection
-    ├── rewriter.py      # LLM query keyword & identifier expansion
-    ├── reranker.py      # Cross-encoder and LLM rerankers with relevance floors
-    ├── multihop.py      # Second-hop SUFFICIENT / SYMBOL / FILE / GREP planner & resolver
-    ├── retriever.py     # Hybrid RRF fusion, test downweighting, reranking, deduplication
-    ├── memory.py        # Follow-up question condensation across turns
-    ├── prompts.py       # System prompt, line-numbered context formatting, grounding rules
-    ├── generator.py     # Streaming Ollama chat completion
-    ├── citations.py     # Citation extraction, label resolution, and snippet verification
-    ├── tools.py         # Direct repo grep, symbol lookup, and file listing tools
-    ├── pipeline.py      # Indexing orchestration
-    ├── display.py       # Rich terminal tables, syntax panels, and debug output
-    ├── console.py       # Shared Rich console instance
-    └── cli.py           # Interactive REPL and slash command handlers
-```
-
----
-
 ## Configuration
 
 Default settings live in [`hua/config.py`](hua/config.py), including chunk sizes (`CODE_CHUNK_LINES = 60`, `MAX_UNIT_LINES = 100`), models (`CHAT_MODEL`, `EMBED_MODEL`, `RERANK_MODEL`, `NUM_CTX = 8192`), retrieval limits (`CANDIDATES = 12`, `TOP_K = 6`, `EXPLAIN_TOP_K = 10`, `MAX_DISTANCE = 0.75`), test downweighting (`TEST_WEIGHT = 0.5`), and multi-hop bounds (`MULTIHOP_CHUNKS = 4`, `MAX_HOP_LINES = 70`).
