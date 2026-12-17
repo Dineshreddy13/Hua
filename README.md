@@ -1,6 +1,6 @@
 # Hua
 
-**Hua** is a local, terminal-based codebase assistant that answers questions about any repository with **verified `file:line` citations**. It runs completely locally using Ollama, ChromaDB, BM25, Tree-sitter, and a local cross-encoder reranker—no cloud LLM API keys required.
+**Hua** is a local, terminal-based codebase assistant that answers questions about any repository with **verified `file:line` citations**. It runs completely locally using Ollama, ChromaDB, BM25, Tree-sitter, and a local cross-encoder reranker.
 
 ---
 
